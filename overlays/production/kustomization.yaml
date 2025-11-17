@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: enterprise-app-prod
+
+bases:
+  - ../../base
+
+patchesStrategicMerge:
+  - patch-replicas.yaml
+
+images:
+  - name: nginx
+    newTag: 1.25-alpine
+
+configMapGenerator:
+  - name: app-config
+    behavior: merge
+    literals:
+      - environment=production
+      - log.level=WARN
+      - database.host=prod-db-cluster.local
+
+commonLabels:
+  environment: production

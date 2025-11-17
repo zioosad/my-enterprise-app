@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: enterprise-app-staging
+
+bases:
+  - ../../base
+
+patchesStrategicMerge:
+  - patch-replicas.yaml
+
+images:
+  - name: nginx
+    newTag: 1.25
+
+configMapGenerator:
+  - name: app-config
+    behavior: merge
+    literals:
+      - environment=staging
+      - log.level=INFO
+      - database.host=staging-db.local
+
+commonLabels:
+  environment: staging

@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: enterprise-app
+  namespace: argocd
+spec:
+  description: Enterprise Application Project
+  sourceRepos:
+  - 'https://github.com/zioosad/my-enterprise-app.git'
+  destinations:
+  - namespace: enterprise-app-*
+    server: https://kubernetes.default.svc
+  - namespace: '*'
+    server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+  - group: ''
+    kind: Namespace
+  roles:
+  - name: read-only
+    description: Read-only access to enterprise app
+    policies:
+    - p, proj:enterprise-app:read-only, applications, get, enterprise-app/*, allow
+    groups:
+    - your-org:developers

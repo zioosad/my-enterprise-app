@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  labels:
+    app.kubernetes.io/name: enterprise-app
+data:
+  app.name: "Enterprise Application"
+  log.level: "INFO"
+  database.host: "localhost"
